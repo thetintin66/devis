@@ -1,6 +1,6 @@
-# Devis BURRO-NET
+# Devis Valbrume
 
-Application PHP pour composer un devis à partir d’un catalogue de prestations, puis l’ouvrir en PDF. Le catalogue est rangé en catégories, sous-catégories et zones. L’entreprise affichée sur le PDF est BURRO-NET, à Céret.
+Application PHP pour composer un devis à partir d’un catalogue de prestations, puis l’ouvrir en PDF. Le catalogue est rangé en catégories, sous-catégories et zones. L’entreprise affichée sur le PDF est fictive : Valbrume, 8 place du Marché, 12345 Valbrume.
 
 Il n’y a pas de framework ni de Composer. Les pages sont des scripts PHP, le style vient de Bootstrap 3, le PDF est produit avec FPDF (`facturePDF/`).
 
@@ -115,11 +115,11 @@ Le PDF s’ouvre dans un nouvel onglet. Il n’est pas enregistré sur le disque
 
 ## Devis PDF
 
-Le client remplit le nom, l’adresse et un contact, coche des prestations, puis envoie le formulaire. Le PDF affiche l’en-tête BURRO-NET, le client, les lignes (type, zone, prix HT) et les totaux HT et TTC.
+Le client remplit le nom, l’adresse et un contact, coche des prestations, puis envoie le formulaire. Le PDF affiche l’en-tête Valbrume, le logo, le client, les lignes (type, zone, prix HT) et les totaux HT et TTC.
 
-Le numéro de facture est tiré au hasard à chaque génération. La date est celle du jour, au format `Céret le jj.mm.aa`.
+Le numéro de facture est tiré au hasard à chaque génération. La date est celle du jour, au format `Valbrume le jj.mm.aa`.
 
-Le logo est facultatif. S’il est présent, le fichier doit s’appeler `facturePDF/o-logo52-96.jpeg`. Sans ce fichier, le PDF sort quand même, sans image.
+Le logo est `facturePDF/logo-valbrume.jpg`. S’il est absent, le PDF sort quand même, sans image.
 
 `?download=1` sur `facturePDF/index.php` propose le téléchargement au lieu de l’affichage.
 
@@ -145,6 +145,7 @@ facturePDF/
   fpdf.php
   gabarit0.php
   gabarit1.php
+  logo-valbrume.jpg
   font/               Polices FPDF
 ```
 

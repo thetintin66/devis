@@ -14,16 +14,16 @@ $mail = isset($_POST['mail']) ? $_POST['mail'] : '';
 
 
 
-$adresse = "BURRO-NET\n2 bis rue Sébastien Bonay\n66400 Céret\n\nCONTACT@BURRO-NET.COM\n(+33) 4 68 82 73 20 (+49) 30 982 891 65";
+$adresse = "VALBRUME\n8 place du Marché\n12345 Valbrume\n\ncontact@valbrume.example\n01 23 45 67 89";
 
 
 $adresseClient = "".$nom."\n".$adress."\n".$mail."";
 
-$pdf = new facturePDF($adresse, $adresseClient, "2 bis rue Sébastien Bonay - 66400 Céret - CONTACT@BURRO-NET.COM - (+33) 4 68 82 73 20 (+49) 30 982 891 65");
+$pdf = new facturePDF($adresse, $adresseClient, "8 place du Marché - 12345 Valbrume - contact@valbrume.example - 01 23 45 67 89");
 
-$logo = __DIR__ . '/o-logo52-96.jpeg';
+$logo = __DIR__ . '/logo-valbrume.jpg';
 if (is_file($logo)) {
-	$pdf->setLogo($logo);
+	$pdf->setLogo($logo, 10, 6, 58);
 }
 // entete des produits
 $pdf->productHeaderAddRow('Type du Produit', 85, 'L');
@@ -43,7 +43,7 @@ $pdf->elementAdd('', 'traitBas', 'footer');
 // #2 Créer une facture
 //
 // numéro de facture, date, texte avant le numéro de page
-$pdf->initFacture("Facture n° ".mt_rand(1, 99999)."-".mt_rand(1, 99999), "Céret le ".date("d.m.y")."");
+$pdf->initFacture("Facture n° ".mt_rand(1, 99999)."-".mt_rand(1, 99999), "Valbrume le ".date("d.m.y")."");
 
 $prix = 0;
 $prix_final = 0;

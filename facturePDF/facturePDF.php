@@ -65,11 +65,11 @@ function templateArrayInit(){
 // $aWidth : largeur à l'affichage
 // $aX : position depuis le bord gauche
 // $aY : position depuis le bord haut
-public function setLogo($aUrl='', $aX=10, $aY=6){
+public function setLogo($aUrl='', $aX=10, $aY=6, $aWidth=0){
 	$this->logoUrl = $aUrl;
 	$this->logoPosX = $aX;
 	$this->logoPosY = $aY;
-	$this->logoWidth = 0;
+	$this->logoWidth = $aWidth;
 }
 // - - - - - - - - - - - - - - - - - - - - - - - - -
 // initialise le numéro de facture

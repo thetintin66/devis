@@ -2,7 +2,7 @@
 class Database 
 {
 	private static $dbName = 'humblot' ; 
-	private static $dbHost = 'babylone' ;
+	private static $dbHost = '127.0.0.2' ;
 	private static $dbUsername = 'humblot';
 	private static $dbUserPassword = 'humblot';
 	

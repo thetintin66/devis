@@ -4,10 +4,11 @@
 include 'database.php';
 $pdo = Database::connect();
 
-$var = $_POST['ma_variable'];
+$var = isset($_POST['ma_variable']) ? $_POST['ma_variable'] : '';
 
 $tab = explode( ',', $var ) ;
 $taille =count($tab);
+$prix_final = 0;
 
 
 for($i = 0 ; $i < $taille ; $i++){

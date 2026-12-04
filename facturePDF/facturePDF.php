@@ -26,7 +26,7 @@ public $template;
 // $atextAdr1 : adresse de l'entreprise
 // $atextAdr2 : adresse du client
 // $aFooter : texte du pied de page
-function facturePDF($atextAdr1='', $atextAdr2='', $aFooter=''){
+function __construct($atextAdr1='', $atextAdr2='', $aFooter=''){
 	parent::__construct();
 	$this->SetMargins(0, 0, 0);
 	$this->SetFont('Helvetica', '', 11);
@@ -69,7 +69,7 @@ public function setLogo($aUrl='', $aX=10, $aY=6){
 	$this->logoUrl = $aUrl;
 	$this->logoPosX = $aX;
 	$this->logoPosY = $aY;
-	$this->logoWidth = $aWidth;
+	$this->logoWidth = 0;
 }
 // - - - - - - - - - - - - - - - - - - - - - - - - -
 // initialise le numéro de facture
@@ -290,6 +290,7 @@ private function NbLines($w, $txt){
 // entete
 //
 function Header(){
+	$yMax = 0;
 	if(!empty($this->logoUrl)){
 		$this->Image($this->logoUrl, $this->logoPosX, $this->logoPosY, $this->logoWidth);
 		$this->Ln(12);

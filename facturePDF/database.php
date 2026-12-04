@@ -1,10 +1,10 @@
 <?php
 class Database 
 {
-	private static $dbName = 'prixdb' ; 
-	private static $dbHost = '192.168.1.5' ;
-	private static $dbUsername = 'root';
-	private static $dbUserPassword = 'xxx';
+	private static $dbName = 'humblot' ; 
+	private static $dbHost = '127.0.0.2' ;
+	private static $dbUsername = 'humblot';
+	private static $dbUserPassword = 'humblot';
 	
 	private static $cont  = null;
 	

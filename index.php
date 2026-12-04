@@ -121,7 +121,7 @@ for($min_int = $min_int; $min_int <= $max; $min_int++){
                     foreach ($pdo->query($sql2) as $row) {
                         echo '<tr>';
                         echo '<td>';
-                        echo '<input type="checkbox" name="test[]" class="'.$row['id_ajout'] .'" id="'. $row['id_ajout'] .'" value="'. $row['id_ajout'] . ' '. $zonez . '">';
+                        echo '<input type="checkbox" name="test[]" class="'.$row['id_ajout'] .'" id="'. $row['id_ajout'] .'" value="'. $row['id_ajout'] . '">';
                         echo'<label for="'.$row['id_ajout'] .'">'. $row['type'] . ' '. $row['prix'] . '€ ht </label>';
                         echo '</td>';
                         echo '</tr>';
@@ -136,7 +136,7 @@ for($min_int = $min_int; $min_int <= $max; $min_int++){
             foreach ($pdo->query($sql2) as $row) {
                 echo '<tr>';
                 echo '<td>';
-                echo '<input type="checkbox" name="test[]" class="'.$row['id_ajout'] .'" id="'. $row['id_ajout'] .'" value="'. $row['id_ajout'] . ' '. $zonez . '">';
+                echo '<input type="checkbox" name="test[]" class="'.$row['id_ajout'] .'" id="'. $row['id_ajout'] .'" value="'. $row['id_ajout'] . '">';
                 echo'<label for="'.$row['id_ajout'] .'">'. $row['type'] . ' '. $row['prix'] . '€ ht </label>';
                 echo '</td>';
                 echo '</tr>';

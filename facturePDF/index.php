@@ -12,18 +12,28 @@ $nom = isset($_POST['nom']) ? $_POST['nom'] : '';
 $adress = isset($_POST['adress']) ? $_POST['adress'] : '';
 $mail = isset($_POST['mail']) ? $_POST['mail'] : '';
 
+$entreprise = require dirname(__DIR__) . '/entreprise.php';
+$rue = isset($entreprise['rue']) ? $entreprise['rue'] : '';
+$codePostal = isset($entreprise['code_postal']) ? $entreprise['code_postal'] : '';
+$ville = isset($entreprise['ville']) ? $entreprise['ville'] : '';
+$email = isset($entreprise['email']) ? $entreprise['email'] : '';
+$telephone = isset($entreprise['telephone']) ? $entreprise['telephone'] : '';
+$nomEntreprise = isset($entreprise['nom']) ? $entreprise['nom'] : '';
 
+$adresse = $nomEntreprise."\n".$rue."\n".$codePostal." ".$ville."\n\n".$email."\n".$telephone;
+$adresseClient = $nom."\n".$adress."\n".$mail;
+$pied = $rue." - ".$codePostal." ".$ville." - ".$email." - ".$telephone;
 
-$adresse = "VALBRUME\n8 place du Marché\n12345 Valbrume\n\ncontact@valbrume.example\n01 23 45 67 89";
+$pdf = new facturePDF($adresse, $adresseClient, $pied);
 
-
-$adresseClient = "".$nom."\n".$adress."\n".$mail."";
-
-$pdf = new facturePDF($adresse, $adresseClient, "8 place du Marché - 12345 Valbrume - contact@valbrume.example - 01 23 45 67 89");
-
-$logo = __DIR__ . '/logo-valbrume.jpg';
-if (is_file($logo)) {
-	$pdf->setLogo($logo, 10, 6, 58);
+$logo = isset($entreprise['logo']) ? $entreprise['logo'] : '';
+if ($logo !== '') {
+	if ($logo[0] !== '/') {
+		$logo = dirname(__DIR__) . '/' . $logo;
+	}
+	if (is_file($logo)) {
+		$pdf->setLogo($logo, 10, 6, 58);
+	}
 }
 // entete des produits
 $pdf->productHeaderAddRow('Type du Produit', 85, 'L');
@@ -43,7 +53,7 @@ $pdf->elementAdd('', 'traitBas', 'footer');
 // #2 Créer une facture
 //
 // numéro de facture, date, texte avant le numéro de page
-$pdf->initFacture("Facture n° ".mt_rand(1, 99999)."-".mt_rand(1, 99999), "Valbrume le ".date("d.m.y")."");
+$pdf->initFacture("Facture n° ".mt_rand(1, 99999)."-".mt_rand(1, 99999), $ville." le ".date("d.m.y")."");
 
 $prix = 0;
 $prix_final = 0;
